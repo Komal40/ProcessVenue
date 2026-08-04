@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+img[src="x"] {
+  display: none !important;
+}
+
+/* ======================================================
+   AI Summary Markdown Complete Visual Styling
+   ====================================================== */
+
+.ai-summary-content {
+  color: #1e293b;
+  line-height: 1.6;
+  font-size: 0.875rem;
+}
+
+/* Headings */
+.ai-summary-content h1,
+.ai-summary-content h2,
+.ai-summary-content h3 {
+  color: #0f172a;
+  font-weight: 700;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Bullet & Numbered Lists (Explicit Visibility & Green Accents) */
+.ai-summary-content ul {
+  list-style-type: disc !important;
+  margin: 0.5rem 0 0.75rem 1.25rem !important;
+  padding-left: 0.5rem !important;
+}
+
+.ai-summary-content ol {
+  list-style-type: decimal !important;
+  margin: 0.5rem 0 0.75rem 1.25rem !important;
+  padding-left: 0.5rem !important;
+}
+
+.ai-summary-content li {
+  margin-bottom: 0.35rem;
+  color: #334155;
+}
+
+/* Highlight Green text if present (e.g. status, score) */
+.ai-summary-content strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* Code Block Styling (Dark VS Code Theme) */
+.ai-summary-content pre {
+  background-color: #0f172a;
+  color: #38bdf8; /* Soft blue highlight for code text */
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  border: 1px solid #1e293b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  font-family: 'Fira Code', Consolas, Monaco, monospace;
+}
+
+.ai-summary-content pre code {
+  background-color: transparent;
+  color: #38bdf8;
+  border: none;
+  padding: 0;
+  font-size: 0.825rem;
+}
+
+/* Inline code tags */
+.ai-summary-content code {
+  background-color: #f1f5f9;
+  color: #0284c7;
+  border: 1px solid #cbd5e1;
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+/* Blockquotes */
+.ai-summary-content blockquote {
+  border-left: 4px solid #10b981; /* Green accent bar */
+  margin: 0.75rem 0;
+  padding: 0.4rem 0.75rem;
+  color: #047857; /* Deep green text */
+  background-color: #ecfdf5; /* Light green tint background */
+  border-radius: 0 4px 4px 0;
+}
+
+/* Injected bad image hide */
+.ai-summary-content img {
+  display: none !important;
+}
