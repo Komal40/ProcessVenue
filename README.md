@@ -11,17 +11,17 @@ Full-stack technical assessment submission featuring a Next.js (App Router) fron
 
 
 ### Start Mock Server
-cd mock-server
-npm install
-node server.js
+* cd mock-server
+* npm install
+* node server.js
 
 
 ### Start Frontend Application
-cd frontend
-npm install
-npm run dev
+* cd frontend
+* npm install
+* npm run dev
 
 
 ### Run Tests
-cd frontend
-npm test
+* cd frontend
+* npm test
