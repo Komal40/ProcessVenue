@@ -5,16 +5,9 @@ Full-stack technical assessment submission featuring a Next.js (App Router) fron
 
 
 ### Folder Structure
-src/
-├── app/                  # Next.js App Router (page.tsx, StoreProvider.tsx)
-├── components/           # TaskTable, TaskDetailSidebar, TaskSummary, TaskTicker
-│   └── __tests__/        # RTL component test suites
-├── domain/               # Domain models, normalize.ts & data contracts
-│   └── __tests__/        # Normalizer unit tests
-├── hooks/                # useWebSocket custom stream hook
-├── store/                # Redux Toolkit store & tasksSlice (Entity Adapter)
-│   └── __tests__/        # Redux slice unit tests
-└── utils/                # Helpers (baseUrl, statusHelpers, streamParser)
+
+<img width="331" height="434" alt="Screenshot 2026-08-05 213241" src="https://github.com/user-attachments/assets/9f2a5475-cbca-4db5-b887-699319aa6c6f" />
+
 
 
 ### Start Mock Server
