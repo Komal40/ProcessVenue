@@ -52,15 +52,12 @@ const tasksSlice = createSlice({
     ) {
       const existing = state.entities[action.payload.id];
       if (existing) {
-        if (action.payload.status) {
-          existing.status = normalizeTask({ status: action.payload.status }).status;
-        }
-        if (action.payload.assignee !== undefined) {
-          existing.assignee = action.payload.assignee;
-        }
-        if (action.payload.updatedAt) {
-          existing.updatedAt = action.payload.updatedAt;
-        }
+        const updatedRaw = {
+          ...existing,
+          ...action.payload,
+        };
+        const cleaned = normalizeTask(updatedRaw);
+        state.entities[action.payload.id] = cleaned;
       } else {
         tasksAdapter.addOne(state, normalizeTask(action.payload));
       }

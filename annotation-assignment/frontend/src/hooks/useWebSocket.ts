@@ -1,64 +1,44 @@
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { taskUpdatedFromWS, annotationCreatedFromWS } from '../store/tasksSlice';
-import { wsUrl } from '@/utils/baseUrl';
+import { baseUrl } from '@/utils/baseUrl';
 
-export function useWebSocket(url: string = wsUrl||'') {
+export const useWebSocket = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    let ws: WebSocket | null = null;
-    let retryTimeout: NodeJS.Timeout;
+    const currentBaseUrl = baseUrl || 'http://localhost:4000';
+    const wsUrl = currentBaseUrl.replace(/^http/, 'ws');
+    const ws = new WebSocket(`${wsUrl}/ws`);
 
-    const connect = () => {
+    ws.onopen = () => {
+      console.log('✅ WebSocket Connected to', wsUrl);
+    };
+
+    ws.onmessage = (event) => {
       try {
-        ws = new WebSocket(url);
+        const data = JSON.parse(event.data);
 
-        ws.onopen = () => {
-          console.log('[WS] Connected to server successfully');
-        };
-
-        ws.onmessage = (event) => {
-          try {
-            const data = JSON.parse(event.data);
-
-            if (data.type === 'TASK_UPDATED') {
-              dispatch(taskUpdatedFromWS(data.payload));
-            } else if (data.type === 'ANNOTATION_CREATED') {
-              dispatch(annotationCreatedFromWS(data.payload));
-            }
-          } catch (parseError) {
-            console.warn('[WS] Message parse error:', parseError);
-          }
-        };
-
-        // Suppress browser Event object logging to prevent React Dev Overlay crash
-        ws.onerror = () => {
-          // Empty or silent handler allows standard onclose retry loop to safely take over
-        };
-
-        ws.onclose = () => {
-          // Reconnect silently after 3 seconds if disconnected
-          retryTimeout = setTimeout(() => {
-            connect();
-          }, 3000);
-        };
+        if (data.type === 'TASK_UPDATED') {
+          dispatch(taskUpdatedFromWS(data.payload));
+        } else if (data.type === 'ANNOTATION_CREATED') {
+          dispatch(annotationCreatedFromWS(data.payload));
+        }
       } catch (err) {
-        // Handle sync initialization error safely
-        retryTimeout = setTimeout(() => {
-          connect();
-        }, 3000);
+        console.error('Failed to parse WS message:', err);
       }
     };
 
-    connect();
+    ws.onerror = (error) => {
+      if (ws.readyState !== WebSocket.CLOSED) {
+        console.error('WebSocket Error:', error);
+      }
+    };
 
     return () => {
-      clearTimeout(retryTimeout);
-      if (ws) {
-        ws.onclose = null; // Prevent reconnection trigger on unmount
+      if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) {
         ws.close();
       }
     };
-  }, [url, dispatch]);
-}
+  }, [dispatch]);
+};
